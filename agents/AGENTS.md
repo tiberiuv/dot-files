@@ -89,3 +89,19 @@
 - Keep tests focused on meaningful behavior and security boundaries. When
   reviewing access, check effective permissions across overlapping rules and
   configuration sources, not just the edited rule.
+
+## Token and context efficiency
+
+- Run the narrowest target first (one test, one package) and widen only once it
+  passes. Use quiet flags, but never ones that hide failure output.
+- Cap long output: `tail -n 40` for runners that summarise at the end; for
+  runners that report failures inline (`go test`, `make`), filter with
+  `rg -n 'FAIL|error'`. If the capped output shows no failure but the command
+  failed, rerun the failing target, don't widen the cap.
+- Search before reading: `rg -n` to find the lines, then read only that range
+  (the Read tool's offset/limit, or `sed -n 'start,endp'`). Files over 300
+  lines are never read whole unless the task needs all of them.
+- Don't re-read a file just edited or re-run output already seen; rely on what
+  is in context.
+- Make one edit per logical change, not one per line, and issue independent
+  reads and searches in parallel.
