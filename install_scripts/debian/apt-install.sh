@@ -28,6 +28,11 @@ sudo -E apt install $APT_FLAGS ca-certificates curl
 #   - git, curl, zsh: needed to *reach* nix, and zsh is the login shell (chsh
 #     to a /nix path loses you a shell the moment /nix fails to mount). The nix
 #     copies win on PATH afterwards, which is intended.
+#   - mosh, tmux: the way in from the iPad and what it attaches to, so for the
+#     same reason as zsh they must not depend on /nix -- otherwise a new
+#     workspace has neither until its first dotfiles run finishes, and none at
+#     all if /nix fails to mount. The nix copies still win on PATH via
+#     ~/.zshenv.
 #   - alacritty, fontconfig: GUI terminal, and the fc-cache/fc-list that
 #     fonts.fontconfig.enable in nix/linux.nix writes config for.
 #   - iputils-ping: the store cannot hold setuid or file-capability binaries,
@@ -42,6 +47,8 @@ PACKAGES="
     alacritty
     git
     zsh
+    mosh
+    tmux
     less
     openssh-client
     iproute2
